@@ -1,4 +1,3 @@
----
 deployment:
   tasks:
     - export SITEPATH=/home/flniayut/repositories/Store/
@@ -6,6 +5,5 @@ deployment:
     - export LOGFILE=/home/flniayut/deploy.log
     - echo "=== Deployment started at $(date) ===" >> $LOGFILE
     - mkdir -p $BACKUPPATH >> $LOGFILE 2>&1
-    - echo "Creating backup of Store..." >> $LOGFILE
     - tar --exclude='.git' -czf $BACKUPPATH/backup_$(date +%Y%m%d_%H%M%S).tar.gz -C $SITEPATH . >> $LOGFILE 2>&1
     - echo "=== Deployment finished at $(date) ===" >> $LOGFILE
