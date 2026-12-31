@@ -3,4 +3,3 @@ deployment:
   tasks:
     - export DEPLOYPATH=/home/flniayut/repositories/Store/
     - /bin/cp index.html $DEPLOYPATH
- 
