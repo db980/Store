@@ -1,4 +1,14 @@
 deployment:
   tasks:
-    - export DEPLOYPATH=/home/flniayut/repositories/Store/
-    - /bin/cp index.html $DEPLOYPATH
+    - export DEPLOYPATH=//home/flniayut/repositories/Store/
+    - export BACKUPPATH=/home/flniayut/repositories/Store/
+    - export LOGFILE=/home/flniayut/repositories/Store/deploy.log
+    - echo "=== Deployment started at $(date) ===" >> $LOGFILE
+    - /bin/mkdir -p $BACKUPPATH >> $LOGFILE 2>&1
+    - echo "Creating backup..." >> $LOGFILE
+    - /bin/tar -czf $BACKUPPATH/backup_$(date +%Y%m%d_%H%M%S).tar.gz -C $DEPLOYPATH . >> $LOGFILE 2>&1
+    - echo "Removing old files..." >> $LOGFILE
+    - /bin/rm -rf ${DEPLOYPATH}* >> $LOGFILE 2>&1
+    - echo "Copying new files..." >> $LOGFILE
+    - /bin/cp -Rv * $DEPLOYPATH >> $LOGFILE 2>&1
+    - echo "=== Deployment finished at $(date) ===" >> $LOGFILE
